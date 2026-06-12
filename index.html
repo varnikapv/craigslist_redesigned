@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>craigslist: chennai — jobs, apartments, for sale, services, community</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf9f7;
+    --surface: #ffffff;
+    --ink: #18181b;
+    --ink-soft: #52525b;
+    --ink-faint: #a1a1aa;
+    --accent: #6d28d9;
+    --accent-bright: #7c3aed;
+    --accent-ink: #ffffff;
+    --rule: #e7e5e2;
+    --rule-strong: #d6d3d0;
+    --chip: #f3eefe;
+    --header-bg: rgba(250, 249, 247, .88);
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+    --serif: "Fraunces", Georgia, serif;
+    --ease: cubic-bezier(.65,.05,.36,1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101012;
+      --surface: #18181b;
+      --ink: #f1f1f3;
+      --ink-soft: #b6b6bf;
+      --ink-faint: #6e6e78;
+      --accent: #a78bfa;
+      --accent-bright: #c4b5fd;
+      --accent-ink: #18181b;
+      --rule: #232328;
+      --rule-strong: #36363d;
+      --chip: #241f33;
+      --header-bg: rgba(16, 16, 18, .88);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01";
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- header ---------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--header-bg);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    border-bottom: 1px solid var(--rule);
+  }
+  .topbar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .logo {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 25px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .logo em {
+    font-style: italic;
+    color: var(--accent);
+    transition: color .2s ease;
+  }
+  .logo:hover em { color: var(--accent-bright); }
+
+  .city {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    border: 1px solid var(--rule-strong);
+    border-radius: 999px;
+    padding: 5px 13px;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: border-color .2s ease, color .2s ease, background .2s ease;
+  }
+  .city:hover { border-color: var(--accent); color: var(--accent); background: var(--chip); }
+  .city b { color: inherit; font-weight: 600; }
+  .city .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .search {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    max-width: 480px;
+    position: relative;
+  }
+  .search svg {
+    position: absolute;
+    left: 13px;
+    width: 14px; height: 14px;
+    stroke: var(--ink-faint);
+    pointer-events: none;
+    transition: stroke .2s ease;
+  }
+  .search:focus-within svg { stroke: var(--accent); }
+  .search input {
+    width: 100%;
+    font: inherit;
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--rule-strong);
+    border-radius: 999px;
+    padding: 8px 70px 8px 36px;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .search input::placeholder { color: var(--ink-faint); }
+  .search input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+  .search .kbd {
+    position: absolute;
+    right: 12px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-faint);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    padding: 2px 6px;
+    pointer-events: none;
+  }
+
+  .topbar-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+  .topbar-actions > a:not(.post-btn) {
+    color: var(--ink-soft);
+    position: relative;
+    padding: 2px 0;
+  }
+  .topbar-actions > a:not(.post-btn)::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -2px;
+    width: 100%; height: 1.5px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .25s var(--ease);
+  }
+  .topbar-actions > a:not(.post-btn):hover { color: var(--ink); }
+  .topbar-actions > a:not(.post-btn):hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .post-btn {
+    font-weight: 600;
+    color: var(--accent-ink);
+    background: var(--accent);
+    border-radius: 999px;
+    padding: 7px 18px;
+    transition: background .2s ease, transform .2s var(--ease), box-shadow .2s ease;
+  }
+  .post-btn:hover {
+    background: var(--accent-bright);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  .post-btn:active { transform: translateY(0); }
+
+  /* ---------- ticker ---------- */
+  .ticker {
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface);
+  }
+  .ticker-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 6px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 26px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .ticker b { color: var(--ink-soft); font-weight: 500; }
+  .ticker .up { color: var(--accent); }
+
+  /* ---------- layout ---------- */
+  .wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 26px 24px 48px;
+    display: grid;
+    grid-template-columns: 170px repeat(5, 1fr);
+    gap: 0 0;
+  }
+
+  .col {
+    padding: 0 22px;
+    border-left: 1px solid var(--rule);
+  }
+  .rail { padding-right: 22px; }
+
+  /* ---------- left rail ---------- */
+  .rail { font-size: 12px; }
+  .rail-sec { margin-bottom: 26px; }
+  .rail-sec h3 {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--ink-faint);
+    padding-bottom: 7px;
+    margin-bottom: 9px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .rail-sec ul { list-style: none; }
+  .rail-sec li { padding: 2.5px 0; }
+  .rail-sec a {
+    color: var(--ink-soft);
+    display: inline-block;
+    transition: color .18s ease, transform .22s var(--ease);
+  }
+  .rail-sec a:hover { color: var(--accent); transform: translateX(4px); }
+
+  .cal { width: 100%; border-collapse: collapse; font-size: 10.5px; font-family: var(--mono); }
+  .cal th {
+    font-weight: 400;
+    color: var(--ink-faint);
+    padding: 3px 0;
+  }
+  .cal td { text-align: center; padding: 1px; }
+  .cal td a {
+    display: block;
+    padding: 4px 0;
+    border-radius: 6px;
+    color: var(--ink-soft);
+    transition: background .15s ease, color .15s ease, transform .15s var(--ease);
+  }
+  .cal td a:hover {
+    background: var(--chip);
+    color: var(--accent);
+    transform: scale(1.15);
+  }
+  .cal td.today a {
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 700;
+  }
+
+  /* ---------- section headers ---------- */
+  .col section { margin-bottom: 30px; }
+  .col h2 {
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .col h2 .h-link {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    width: 100%;
+  }
+  .col h2 .name {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 19px;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    transition: color .2s ease;
+  }
+  .col h2 .count {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 400;
+    letter-spacing: .06em;
+    color: var(--ink-faint);
+    transform: translateY(-6px);
+  }
+  .col h2 .arrow {
+    margin-left: auto;
+    font-size: 14px;
+    color: var(--ink-faint);
+    transition: transform .25s var(--ease), color .25s ease;
+  }
+  .col h2 .h-link:hover .name { color: var(--accent); }
+  .col h2 .h-link:hover .arrow {
+    transform: translateX(4px);
+    color: var(--accent);
+  }
+
+  .col ul { list-style: none; }
+
+  /* --- clip-path text wipe --- */
+  .t {
+    position: relative;
+    display: inline-block;
+    padding: 2px 0;
+    color: var(--ink-soft);
+    transition: transform .25s var(--ease);
+  }
+  .t::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 2px 0;
+    color: var(--accent);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path .3s var(--ease);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .t::before {
+    content: "";
+    position: absolute;
+    left: 0; bottom: 1px;
+    width: 100%; height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s var(--ease);
+  }
+  .t:hover, .t:focus-visible { transform: translateX(3px); }
+  .t:hover::after, .t:focus-visible::after { clip-path: inset(0 0 0 0); }
+  .t:hover::before, .t:focus-visible::before { transform: scaleX(1); }
+
+  /* counter weight shift: reserve bold width */
+  .t { font-weight: 400; }
+
+  .badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 8.5px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--chip);
+    border-radius: 4px;
+    padding: 1px 5px;
+    margin-left: 7px;
+    vertical-align: 1px;
+  }
+
+  /* forums: tighter two-column list */
+  .forums ul { columns: 2; column-gap: 18px; }
+  .forums li { break-inside: avoid; }
+
+  /* ---------- nearby ---------- */
+  .nearby {
+    grid-column: 1 / -1;
+    margin-top: 10px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-size: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    align-items: center;
+  }
+  .nearby b {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--ink-faint);
+    margin-right: 10px;
+  }
+  .nearby a {
+    color: var(--ink-soft);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 3px 12px;
+    transition: border-color .2s ease, color .2s ease, background .2s ease, transform .2s var(--ease);
+  }
+  .nearby a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--chip);
+    transform: translateY(-1px);
+  }
+
+  /* ---------- footer ---------- */
+  footer {
+    border-top: 1px solid var(--rule);
+    background: var(--surface);
+  }
+  .footer-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    font-size: 12px;
+    color: var(--ink-faint);
+    align-items: baseline;
+  }
+  .footer-inner a {
+    color: var(--ink-soft);
+    position: relative;
+    transition: color .18s ease;
+  }
+  .footer-inner a:hover { color: var(--accent); }
+  .footer-inner .copy {
+    margin-left: auto;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 12.5px;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1120px) {
+    .wrap { grid-template-columns: 164px repeat(2, 1fr); }
+    .col { margin-bottom: 6px; }
+    .col:nth-of-type(n+4) { border-top: 1px solid var(--rule); padding-top: 22px; }
+    .col.forsale { border-left: 1px solid var(--rule); }
+    .col.forsale, .col.jobs, .col.forums { grid-column: auto; }
+    .col.forsale { grid-column: 1; border-left: 0; padding-left: 0; }
+  }
+  @media (max-width: 800px) {
+    .topbar-inner { flex-wrap: wrap; gap: 10px 14px; padding: 10px 18px; }
+    .search { order: 3; max-width: none; flex-basis: 100%; }
+    .topbar-actions { margin-left: auto; }
+    .ticker-inner { padding: 6px 18px; gap: 4px 18px; }
+    .wrap { grid-template-columns: 1fr 1fr; gap: 0 0; padding: 18px 18px 36px; }
+    .col { border-left: 0; padding: 0; }
+    .col:nth-of-type(even) { border-left: 1px solid var(--rule); padding-left: 18px; }
+    .col:nth-of-type(odd) { padding-right: 18px; }
+    .col:nth-of-type(n+3) { border-top: 1px solid var(--rule); padding-top: 20px; margin-top: 4px; }
+    .rail {
+      grid-column: 1 / -1;
+      order: 5;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0 24px;
+      border-top: 1px solid var(--rule);
+      padding: 20px 0 0;
+      margin-top: 4px;
+    }
+    .nearby { order: 6; }
+  }
+  @media (max-width: 500px) {
+    .wrap { grid-template-columns: 1fr; }
+    .col:nth-of-type(even) { border-left: 0; padding-left: 0; }
+    .col:nth-of-type(odd) { padding-right: 0; }
+    .col:nth-of-type(n+2) { border-top: 1px solid var(--rule); padding-top: 20px; margin-top: 4px; }
+    .col ul { columns: 2; column-gap: 18px; }
+    .col li { break-inside: avoid; }
+    .city .region { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="#"><em>craigslist</em></a>
+    <a class="city" href="#"><span class="dot"></span><b>chennai</b><span class="region">· tamil nadu</span></a>
+    <form class="search" onsubmit="return false">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="search chennai" aria-label="search craigslist chennai">
+      <span class="kbd">⌘K</span>
+    </form>
+    <nav class="topbar-actions">
+      <a href="#">account</a>
+      <a href="#">saved</a>
+      <a class="post-btn" href="#">post an ad</a>
+    </nav>
+  </div>
+</header>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span><b>fri, jun 12 2026</b></span>
+    <span><b class="up">12,408</b> active posts</span>
+    <span><b class="up">+312</b> today</span>
+    <span><b>31°C</b> chennai</span>
+    <span><b>89</b> events this week</span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <aside class="rail">
+    <div class="rail-sec">
+      <h3>events · jun</h3>
+      <table class="cal">
+        <thead>
+          <tr><th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="#">7</a></td><td><a href="#">8</a></td><td><a href="#">9</a></td><td><a href="#">10</a></td><td><a href="#">11</a></td><td class="today"><a href="#">12</a></td><td><a href="#">13</a></td></tr>
+          <tr><td><a href="#">14</a></td><td><a href="#">15</a></td><td><a href="#">16</a></td><td><a href="#">17</a></td><td><a href="#">18</a></td><td><a href="#">19</a></td><td><a href="#">20</a></td></tr>
+          <tr><td><a href="#">21</a></td><td><a href="#">22</a></td><td><a href="#">23</a></td><td><a href="#">24</a></td><td><a href="#">25</a></td><td><a href="#">26</a></td><td><a href="#">27</a></td></tr>
+          <tr><td><a href="#">28</a></td><td><a href="#">29</a></td><td><a href="#">30</a></td><td><a href="#">1</a></td><td><a href="#">2</a></td><td><a href="#">3</a></td><td><a href="#">4</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="rail-sec">
+      <h3>craigslist</h3>
+      <ul>
+        <li><a href="#">about</a></li>
+        <li><a href="#">help &amp; faq</a></li>
+        <li><a href="#">avoid scams</a></li>
+        <li><a href="#">personal safety</a></li>
+        <li><a href="#">terms of use</a></li>
+        <li><a href="#">privacy</a></li>
+        <li><a href="#">system status</a></li>
+      </ul>
+    </div>
+    <div class="rail-sec">
+      <h3>more</h3>
+      <ul>
+        <li><a href="#">best-of-craigslist</a></li>
+        <li><a href="#">craigslist app</a></li>
+        <li><a href="#">charitable fund</a></li>
+        <li><a href="#">open source</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <div class="col community">
+    <section>
+      <h2><a class="h-link" href="#"><span class="name">community</span><span class="count">1.2k</span><span class="arrow">→</span></a></h2>
+      <ul>
+        <li><a class="t" data-text="activities" href="#">activities</a></li>
+        <li><a class="t" data-text="artists" href="#">artists</a></li>
+        <li><a class="t" data-text="childcare" href="#">childcare</a></li>
+        <li><a class="t" data-text="classes" href="#">classes</a></li>
+        <li><a class="t" data-text="events" href="#">events</a><span class="badge">89 new</span></li>
+        <li><a class="t" data-text="general" href="#">general</a></li>
+        <li><a class="t" data-text="groups" href="#">groups</a></li>
+        <li><a class="t" data-text="local news" href="#">local news</a></li>
+        <li><a class="t" data-text="lost + found" href="#">lost + found</a></li>
+        <li><a class="t" data-text="missed connections" href="#">missed connections</a></li>
+        <li><a class="t" data-text="musicians" href="#">musicians</a></li>
+        <li><a class="t" data-text="pets" href="#">pets</a></li>
+        <li><a class="t" data-text="politics" href="#">politics</a></li>
+        <li><a class="t" data-text="rants &amp; raves" href="#">rants &amp; raves</a></li>
+        <li><a class="t" data-text="rideshare" href="#">rideshare</a></li>
+        <li><a class="t" data-text="volunteers" href="#">volunteers</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2><a class="h-link" href="#"><span class="name">housing</span><span class="count">3.4k</span><span class="arrow">→</span></a></h2>
+      <ul>
+        <li><a class="t" data-text="apartments / housing" href="#">apartments / housing</a><span class="badge">hot</span></li>
+        <li><a class="t" data-text="housing swap" href="#">housing swap</a></li>
+        <li><a class="t" data-text="housing wanted" href="#">housing wanted</a></li>
+        <li><a class="t" data-text="office / commercial" href="#">office / commercial</a></li>
+        <li><a class="t" data-text="parking / storage" href="#">parking / storage</a></li>
+        <li><a class="t" data-text="real estate for sale" href="#">real estate for sale</a></li>
+        <li><a class="t" data-text="rooms / shared" href="#">rooms / shared</a></li>
+        <li><a class="t" data-text="rooms wanted" href="#">rooms wanted</a></li>
+        <li><a class="t" data-text="sublets / temporary" href="#">sublets / temporary</a></li>
+        <li><a class="t" data-text="vacation rentals" href="#">vacation rentals</a></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="col services">
+    <section>
+      <h2><a class="h-link" href="#"><span class="name">services</span><span class="count">2.1k</span><span class="arrow">→</span></a></h2>
+      <ul>
+        <li><a class="t" data-text="automotive" href="#">automotive</a></li>
+        <li><a class="t" data-text="beauty" href="#">beauty</a></li>
+        <li><a class="t" data-text="cell / mobile" href="#">cell / mobile</a></li>
+        <li><a class="t" data-text="computer" href="#">computer</a></li>
+        <li><a class="t" data-text="creative" href="#">creative</a></li>
+        <li><a class="t" data-text="cycle" href="#">cycle</a></li>
+        <li><a class="t" data-text="event" href="#">event</a></li>
+        <li><a class="t" data-text="farm + garden" href="#">farm + garden</a></li>
+        <li><a class="t" data-text="financial" href="#">financial</a></li>
+        <li><a class="t" data-text="health / wellness" href="#">health / wellness</a></li>
+        <li><a class="t" data-text="household" href="#">household</a></li>
+        <li><a class="t" data-text="labor / move" href="#">labor / move</a></li>
+        <li><a class="t" data-text="legal" href="#">legal</a></li>
+        <li><a class="t" data-text="lessons" href="#">lessons</a></li>
+        <li><a class="t" data-text="marine" href="#">marine</a></li>
+        <li><a class="t" data-text="pet" href="#">pet</a></li>
+        <li><a class="t" data-text="real estate" href="#">real estate</a></li>
+        <li><a class="t" data-text="skilled trade" href="#">skilled trade</a></li>
+        <li><a class="t" data-text="small business ads" href="#">small business ads</a></li>
+        <li><a class="t" data-text="travel / vacation" href="#">travel / vacation</a></li>
+        <li><a class="t" data-text="writing / editing" href="#">writing / editing</a></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="col forsale">
+    <section>
+      <h2><a class="h-link" href="#"><span class="name">for sale</span><span class="count">5.8k</span><span class="arrow">→</span></a></h2>
+      <ul>
+        <li><a class="t" data-text="antiques" href="#">antiques</a></li>
+        <li><a class="t" data-text="appliances" href="#">appliances</a></li>
+        <li><a class="t" data-text="arts + crafts" href="#">arts + crafts</a></li>
+        <li><a class="t" data-text="auto parts" href="#">auto parts</a></li>
+        <li><a class="t" data-text="baby + kids" href="#">baby + kids</a></li>
+        <li><a class="t" data-text="barter" href="#">barter</a></li>
+        <li><a class="t" data-text="beauty + health" href="#">beauty + health</a></li>
+        <li><a class="t" data-text="bikes" href="#">bikes</a></li>
+        <li><a class="t" data-text="books" href="#">books</a></li>
+        <li><a class="t" data-text="cars + trucks" href="#">cars + trucks</a><span class="badge">hot</span></li>
+        <li><a class="t" data-text="cell phones" href="#">cell phones</a></li>
+        <li><a class="t" data-text="clothing" href="#">clothing</a></li>
+        <li><a class="t" data-text="collectibles" href="#">collectibles</a></li>
+        <li><a class="t" data-text="computers" href="#">computers</a></li>
+        <li><a class="t" data-text="electronics" href="#">electronics</a></li>
+        <li><a class="t" data-text="free stuff" href="#">free stuff</a><span class="badge">free</span></li>
+        <li><a class="t" data-text="furniture" href="#">furniture</a></li>
+        <li><a class="t" data-text="general" href="#">general</a></li>
+        <li><a class="t" data-text="household" href="#">household</a></li>
+        <li><a class="t" data-text="jewelry" href="#">jewelry</a></li>
+        <li><a class="t" data-text="motorcycles" href="#">motorcycles</a></li>
+        <li><a class="t" data-text="music instruments" href="#">music instruments</a></li>
+        <li><a class="t" data-text="photo + video" href="#">photo + video</a></li>
+        <li><a class="t" data-text="sporting" href="#">sporting</a></li>
+        <li><a class="t" data-text="tickets" href="#">tickets</a></li>
+        <li><a class="t" data-text="tools" href="#">tools</a></li>
+        <li><a class="t" data-text="toys + games" href="#">toys + games</a></li>
+        <li><a class="t" data-text="video gaming" href="#">video gaming</a></li>
+        <li><a class="t" data-text="wanted" href="#">wanted</a></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="col jobs">
+    <section>
+      <h2><a class="h-link" href="#"><span class="name">jobs</span><span class="count">4.6k</span><span class="arrow">→</span></a></h2>
+      <ul>
+        <li><a class="t" data-text="accounting + finance" href="#">accounting + finance</a></li>
+        <li><a class="t" data-text="admin / office" href="#">admin / office</a></li>
+        <li><a class="t" data-text="arch / engineering" href="#">arch / engineering</a></li>
+        <li><a class="t" data-text="art / media / design" href="#">art / media / design</a></li>
+        <li><a class="t" data-text="biotech / science" href="#">biotech / science</a></li>
+        <li><a class="t" data-text="business / mgmt" href="#">business / mgmt</a></li>
+        <li><a class="t" data-text="customer service" href="#">customer service</a></li>
+        <li><a class="t" data-text="education" href="#">education</a></li>
+        <li><a class="t" data-text="food / bev / hosp" href="#">food / bev / hosp</a></li>
+        <li><a class="t" data-text="general labor" href="#">general labor</a></li>
+        <li><a class="t" data-text="government" href="#">government</a></li>
+        <li><a class="t" data-text="human resources" href="#">human resources</a></li>
+        <li><a class="t" data-text="legal / paralegal" href="#">legal / paralegal</a></li>
+        <li><a class="t" data-text="manufacturing" href="#">manufacturing</a></li>
+        <li><a class="t" data-text="marketing / pr / ad" href="#">marketing / pr / ad</a></li>
+        <li><a class="t" data-text="medical / health" href="#">medical / health</a></li>
+        <li><a class="t" data-text="real estate" href="#">real estate</a></li>
+        <li><a class="t" data-text="retail / wholesale" href="#">retail / wholesale</a></li>
+        <li><a class="t" data-text="sales / biz dev" href="#">sales / biz dev</a></li>
+        <li><a class="t" data-text="salon / spa / fitness" href="#">salon / spa / fitness</a></li>
+        <li><a class="t" data-text="security" href="#">security</a></li>
+        <li><a class="t" data-text="skilled trade / craft" href="#">skilled trade / craft</a></li>
+        <li><a class="t" data-text="software / qa / dba" href="#">software / qa / dba</a><span class="badge">412</span></li>
+        <li><a class="t" data-text="systems / network" href="#">systems / network</a></li>
+        <li><a class="t" data-text="technical support" href="#">technical support</a></li>
+        <li><a class="t" data-text="transport" href="#">transport</a></li>
+        <li><a class="t" data-text="tv / film / video" href="#">tv / film / video</a></li>
+        <li><a class="t" data-text="web / info design" href="#">web / info design</a></li>
+        <li><a class="t" data-text="writing / editing" href="#">writing / editing</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2><a class="h-link" href="#"><span class="name">gigs</span><span class="count">340</span><span class="arrow">→</span></a></h2>
+      <ul>
+        <li><a class="t" data-text="computer" href="#">computer</a></li>
+        <li><a class="t" data-text="creative" href="#">creative</a></li>
+        <li><a class="t" data-text="crew" href="#">crew</a></li>
+        <li><a class="t" data-text="domestic" href="#">domestic</a></li>
+        <li><a class="t" data-text="event" href="#">event</a></li>
+        <li><a class="t" data-text="labor" href="#">labor</a></li>
+        <li><a class="t" data-text="talent" href="#">talent</a></li>
+        <li><a class="t" data-text="writing" href="#">writing</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2><a class="h-link" href="#"><span class="name">resumes</span><span class="count">96</span><span class="arrow">→</span></a></h2>
+    </section>
+  </div>
+
+  <div class="col forums">
+    <section>
+      <h2><a class="h-link" href="#"><span class="name">forums</span><span class="count">50+</span><span class="arrow">→</span></a></h2>
+      <ul>
+        <li><a class="t" data-text="apple" href="#">apple</a></li>
+        <li><a class="t" data-text="arts" href="#">arts</a></li>
+        <li><a class="t" data-text="atheist" href="#">atheist</a></li>
+        <li><a class="t" data-text="autos" href="#">autos</a></li>
+        <li><a class="t" data-text="beauty" href="#">beauty</a></li>
+        <li><a class="t" data-text="bikes" href="#">bikes</a></li>
+        <li><a class="t" data-text="celebs" href="#">celebs</a></li>
+        <li><a class="t" data-text="computers" href="#">computers</a></li>
+        <li><a class="t" data-text="cosmos" href="#">cosmos</a></li>
+        <li><a class="t" data-text="diet" href="#">diet</a></li>
+        <li><a class="t" data-text="divorce" href="#">divorce</a></li>
+        <li><a class="t" data-text="dying" href="#">dying</a></li>
+        <li><a class="t" data-text="ecology" href="#">ecology</a></li>
+        <li><a class="t" data-text="feedback" href="#">feedback</a></li>
+        <li><a class="t" data-text="film" href="#">film</a></li>
+        <li><a class="t" data-text="fix-it" href="#">fix-it</a></li>
+        <li><a class="t" data-text="food" href="#">food</a></li>
+        <li><a class="t" data-text="frugal" href="#">frugal</a></li>
+        <li><a class="t" data-text="gaming" href="#">gaming</a></li>
+        <li><a class="t" data-text="garden" href="#">garden</a></li>
+        <li><a class="t" data-text="haiku" href="#">haiku</a></li>
+        <li><a class="t" data-text="help" href="#">help</a></li>
+        <li><a class="t" data-text="history" href="#">history</a></li>
+        <li><a class="t" data-text="housing" href="#">housing</a></li>
+        <li><a class="t" data-text="jobs" href="#">jobs</a></li>
+        <li><a class="t" data-text="jokes" href="#">jokes</a></li>
+        <li><a class="t" data-text="legal" href="#">legal</a></li>
+        <li><a class="t" data-text="manners" href="#">manners</a></li>
+        <li><a class="t" data-text="marriage" href="#">marriage</a></li>
+        <li><a class="t" data-text="money" href="#">money</a></li>
+        <li><a class="t" data-text="music" href="#">music</a></li>
+        <li><a class="t" data-text="open" href="#">open</a></li>
+        <li><a class="t" data-text="parenting" href="#">parenting</a></li>
+        <li><a class="t" data-text="pets" href="#">pets</a></li>
+        <li><a class="t" data-text="philos" href="#">philos</a></li>
+        <li><a class="t" data-text="photo" href="#">photo</a></li>
+        <li><a class="t" data-text="politics" href="#">politics</a></li>
+        <li><a class="t" data-text="psych" href="#">psych</a></li>
+        <li><a class="t" data-text="recovery" href="#">recovery</a></li>
+        <li><a class="t" data-text="religion" href="#">religion</a></li>
+        <li><a class="t" data-text="science" href="#">science</a></li>
+        <li><a class="t" data-text="spirit" href="#">spirit</a></li>
+        <li><a class="t" data-text="sports" href="#">sports</a></li>
+        <li><a class="t" data-text="tax" href="#">tax</a></li>
+        <li><a class="t" data-text="travel" href="#">travel</a></li>
+        <li><a class="t" data-text="tv" href="#">tv</a></li>
+        <li><a class="t" data-text="vegan" href="#">vegan</a></li>
+        <li><a class="t" data-text="words" href="#">words</a></li>
+        <li><a class="t" data-text="writing" href="#">writing</a></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="nearby">
+    <b>nearby</b>
+    <a href="#">bangalore</a>
+    <a href="#">hyderabad</a>
+    <a href="#">kerala</a>
+    <a href="#">kolkata</a>
+    <a href="#">mumbai</a>
+    <a href="#">delhi</a>
+    <a href="#">pune</a>
+    <a href="#">goa</a>
+    <a href="#">colombo</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <a href="#">help</a>
+    <a href="#">safety</a>
+    <a href="#">privacy</a>
+    <a href="#">terms</a>
+    <a href="#">about</a>
+    <a href="#">app</a>
+    <a href="#">sitemap</a>
+    <span class="copy">© 2026 craigslist — est. 1995</span>
+  </div>
+</footer>
+
+</body>
+</html>
